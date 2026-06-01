@@ -1,12 +1,14 @@
 .album-grid {
-  // Responsive grid: fit as many ~150px columns as the width allows and let
-  // them stretch evenly. Columns stay aligned even when titles differ in length.
+  // Responsive grid: fit as many ~150px columns as the width allows.
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 16px;
   max-width: 1150px;
   margin: 0 auto;
-  align-items: start; // each card aligns to the top of its row
+  // Stretch every card in a row to the full row height, so all cards in a row
+  // are the SAME size regardless of how long their titles are (the tallest
+  // title in the row sets the height). This matches the mockup.
+  align-items: stretch;
 }
 
 .album-card {
@@ -14,6 +16,7 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
+  justify-content: flex-start; // cover + title stay at the top; spare space sits at the bottom
   padding: 10px;
   border: 1px solid #6ba3a1; // muted teal border, matching the mockup
   border-radius: 6px;
