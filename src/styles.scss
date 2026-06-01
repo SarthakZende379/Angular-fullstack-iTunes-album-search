@@ -1,0 +1,16 @@
+/* Global base styles and resets.
+   Kept minimal on purpose - the spec says no CSS frameworks (Bootstrap/Tailwind),
+   so everything is hand-written SCSS. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #ffffff;
+  color: #1a1a1a;
+}

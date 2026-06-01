@@ -1,0 +1,30 @@
+<!-- Teal header bar. For now it just holds a static search input so we can
+     match the mockup; the input becomes a real component in the next step. -->
+<header class="app-header">
+  <div class="search-wrapper">
+    <input type="text" class="search-input" placeholder="Search..." />
+
+    <!-- Magnifying-glass icon pinned to the right edge of the input (per spec). -->
+    <svg
+      class="search-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="11" cy="11" r="7" />
+      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+    </svg>
+  </div>
+</header>
+
+<!-- White main content area. -->
+<main class="app-main">
+  <h1 class="main-heading">{{ heading }}</h1>
+
+  <!-- Thin teal divider directly beneath the heading (per the mockup). -->
+  <hr class="divider" />
+</main>
