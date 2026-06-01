@@ -1,11 +1,12 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { SearchBar } from './components/search-bar/search-bar';
+import { AlbumList } from './components/album-list/album-list';
 import { ItunesService } from './services/itunes.service';
 import { Album } from './models/album';
 
 @Component({
   selector: 'app-root',
-  imports: [SearchBar],
+  imports: [SearchBar, AlbumList],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

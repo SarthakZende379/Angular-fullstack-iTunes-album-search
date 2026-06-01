@@ -1,0 +1,38 @@
+.album-grid {
+  // Responsive grid: fit as many ~160px columns as the width allows and let
+  // them stretch evenly. This keeps the layout organized on any screen size.
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.album-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.album-cover {
+  width: 100%;
+  aspect-ratio: 1 / 1; // keep covers square even before the image loads
+  object-fit: cover;
+  border-radius: 6px;
+  background-color: #f0f0f0; // placeholder tint while loading
+}
+
+.album-name {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  width: 100%;
+
+  // Stop long album names from pushing cards out of alignment: clamp to two
+  // lines and add an ellipsis. This directly addresses the spec requirement.
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

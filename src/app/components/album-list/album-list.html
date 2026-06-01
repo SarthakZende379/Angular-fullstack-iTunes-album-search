@@ -1,0 +1,14 @@
+<div class="album-grid">
+  @for (album of albums(); track album.id) {
+    <div class="album-card">
+      <img
+        class="album-cover"
+        [src]="album.coverUrl"
+        [alt]="album.name + ' album cover'"
+        loading="lazy"
+      />
+      <!-- title shows the full name on hover when the text is truncated -->
+      <p class="album-name" [title]="album.name">{{ album.name }}</p>
+    </div>
+  }
+</div>

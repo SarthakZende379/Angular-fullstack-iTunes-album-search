@@ -1,4 +1,4 @@
-<!-- Teal header containing the (now componentized) search bar. -->
+<!-- Teal header containing the search bar. -->
 <header class="app-header">
   <app-search-bar (search)="onSearch($event)" />
 </header>
@@ -10,8 +10,6 @@
   <!-- Thin teal divider directly beneath the heading (per the mockup). -->
   <hr class="divider" />
 
-  <!-- Simple status + results handling. The album grid is refined into its
-       own component in the next step; for now we render a basic list. -->
   @if (loading()) {
     <p class="status">Loading albums…</p>
   } @else if (error()) {
@@ -19,13 +17,6 @@
   } @else if (hasSearched() && albums().length === 0) {
     <p class="status">No albums found. Try another artist.</p>
   } @else {
-    <ul class="album-list-basic">
-      @for (album of albums(); track album.id) {
-        <li>
-          <img [src]="album.coverUrl" [alt]="album.name + ' cover'" width="60" height="60" />
-          <span>{{ album.name }}</span>
-        </li>
-      }
-    </ul>
+    <app-album-list [albums]="albums()" />
   }
 </main>

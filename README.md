@@ -1,59 +1,79 @@
-# ItunesAlbumSearch
+# iTunes Album Search
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.13.
+A single-page Angular 21 app that searches the iTunes Store for a musical
+artist and shows their albums (cover art + title) using the official iTunes
+Search API.
 
-## Development server
+## Tech stack
 
-To start a local development server, run:
+- **Angular 21** (standalone components, signals, zoneless change detection)
+- **TypeScript**
+- **SCSS** for styling — no UI frameworks (no Bootstrap / Tailwind), as required
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Running locally
 
 ```bash
-ng generate component component-name
+npm install
+npm start          # ng serve
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Then open http://localhost:4200. Type an artist name in the search box and
+press **Enter**.
+
+Other useful scripts:
 
 ```bash
-ng generate --help
+npm run build      # production build
+npm test           # unit tests (Vitest)
 ```
 
-## Building
+## How to use
 
-To build the project run:
+1. Type an artist's name in the pill-shaped search box in the teal header.
+2. Press **Enter** — the search runs only on Enter, never on keystrokes.
+3. The heading updates to `<count> results for '<artist>'` and the matching
+   albums appear in a responsive grid below the divider.
 
-```bash
-ng build
+## Project structure
+
+```
+src/app/
+├── app.ts / app.html / app.scss     Root component: header + main area,
+│                                     owns the search state and heading
+├── app.config.ts                    App providers (registers HttpClient)
+├── models/
+│   └── album.ts                     Album interface used across the app
+├── services/
+│   └── itunes.service.ts            Calls the iTunes API, maps the response
+│                                    to Album[]
+└── components/
+    ├── search-bar/                  Input + icon; emits the term on Enter
+    └── album-list/                  Responsive grid of album cards
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Notes & design decisions
 
-## Running unit tests
+- **Search on Enter only.** The search input uses Angular's `(keyup.enter)`
+  binding, so a request is sent only when Enter is pressed — never on every
+  keystroke (a hard requirement in the brief).
+- **State with signals.** The root component keeps `albums`, `loading`,
+  `error`, and the searched term in signals, and derives the heading with a
+  `computed`. Angular 21 is zoneless by default, so signals drive the UI.
+- **Thin service layer.** `ItunesService` owns the API URL and maps the raw
+  iTunes response into a small `Album` model, so components only deal with the
+  fields they need.
+- **Sharper artwork.** iTunes returns a 100×100 thumbnail (`artworkUrl100`);
+  the service swaps the size in the URL to fetch a crisper 200×200 image.
+- **Alignment-safe grid.** Album titles are clamped to two lines with an
+  ellipsis so long names can't break the grid alignment; covers use
+  `aspect-ratio: 1/1` to stay square.
+- **Basic UX states.** Loading, empty ("no albums found"), and error messages
+  are handled in the template with the new `@if / @else if` control flow.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## API
 
-```bash
-ng test
+```
+https://itunes.apple.com/search?media=music&entity=album&attribute=artistTerm&limit=50&term=${ARTIST}
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Docs: https://performance-partners.apple.com/search-api

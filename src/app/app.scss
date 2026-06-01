@@ -40,18 +40,3 @@ $teal: #007a78;
     color: #c0392b;
   }
 }
-
-// Temporary basic list - replaced by a proper grid component next step.
-.album-list-basic {
-  list-style: none;
-  padding: 0;
-  max-width: 500px;
-  margin: 0 auto;
-
-  li {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 6px 0;
-  }
-}
