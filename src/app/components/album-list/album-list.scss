@@ -1,11 +1,12 @@
 .album-grid {
-  // Responsive grid: fit as many ~160px columns as the width allows and let
-  // them stretch evenly. This keeps the layout organized on any screen size.
+  // Responsive grid: fit as many ~150px columns as the width allows and let
+  // them stretch evenly. Columns stay aligned even when titles differ in length.
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 20px;
-  max-width: 1000px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+  max-width: 1150px;
   margin: 0 auto;
+  align-items: start; // each card aligns to the top of its row
 }
 
 .album-card {
@@ -13,26 +14,24 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
+  padding: 10px;
+  border: 1px solid #6ba3a1; // muted teal border, matching the mockup
+  border-radius: 6px;
+  // subtle light-gray card background (lighter at the top)
+  background: linear-gradient(180deg, #ffffff 0%, #ededed 100%);
 }
 
 .album-cover {
   width: 100%;
-  aspect-ratio: 1 / 1; // keep covers square even before the image loads
-  object-fit: cover;
-  border-radius: 6px;
-  background-color: #f0f0f0; // placeholder tint while loading
+  height: auto; // iTunes artwork is square; show it at natural size, no cropping
+  display: block;
+  border-radius: 2px;
 }
 
 .album-name {
-  margin: 8px 0 0;
-  font-size: 0.85rem;
-  font-weight: 500;
-  width: 100%;
-
-  // Stop long album names from pushing cards out of alignment: clamp to two
-  // lines and add an ellipsis. This directly addresses the spec requirement.
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+  font-weight: 700; // bold title, like the mockup
+  color: #1a1a1a;
+  overflow-wrap: anywhere; // long names wrap onto new lines instead of overflowing
 }
