@@ -1,0 +1,26 @@
+<div class="search-wrapper">
+  <!-- (keyup.enter) is Angular's built-in key filter: onEnter only runs when
+       the Enter key is released, satisfying the "search on Enter only" rule. -->
+  <input
+    #searchInput
+    type="text"
+    class="search-input"
+    placeholder="Search..."
+    (keyup.enter)="onEnter(searchInput.value)"
+  />
+
+  <!-- Magnifying-glass icon pinned to the right edge of the input (per spec). -->
+  <svg
+    class="search-icon"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <circle cx="11" cy="11" r="7" />
+    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+  </svg>
+</div>
